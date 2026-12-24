@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision-Based Crop & Weed Detection | IgniteAI Labs × MCE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+        <span class="font-bold text-slate-900 tracking-tight">IgniteAI Labs</span>
+        <span class="text-slate-300">/</span>
+        <span class="text-sm font-medium text-slate-600 hidden sm:inline">MCE Hassan UGV</span>
+      </div>
+      <div class="flex items-center gap-5 text-sm font-medium text-slate-600">
+        <a href="#scope" class="hover:text-emerald-700 transition">Scope</a>
+        <a href="#crops" class="hover:text-emerald-700 transition">Crops</a>
+        <a href="#pathways" class="hover:text-emerald-700 transition">Pathways</a>
+        <a href="#roadmap" class="hover:text-emerald-700 transition">8-Week Plan</a>
+        <a href="#templates" class="hover:text-emerald-700 transition hidden md:inline">Templates</a>
+        <a href="#hosting" class="hover:text-emerald-700 transition hidden md:inline">Hosting</a>
+        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer">
+          Print Summary
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="bg-slate-900 text-white pt-14 pb-16 px-6 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+        8-Week Internship • Remote or Hybrid • MCE Hassan
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-4 max-w-4xl">
+        Vision-Based Crop and Weed Detection
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg mt-4 max-w-3xl leading-relaxed">
+        Camera-based perception module for MCE's ROS 2 and Raspberry Pi intelligent agricultural rover—identifying healthy crop plants and distinguishing them from nearby weeds in live scenes.
+      </p>
+      <p class="text-xs text-slate-400 mt-4">
+        Kiran N. G. | Founder &amp; CEO, IgniteAI Labs • Malnad College of Engineering, Hassan
+      </p>
+
+      <!-- 4-Card KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-5">
+          <div class="text-2xl font-bold text-emerald-400">8 Weeks</div>
+          <div class="text-xs text-slate-400 mt-1">Weekly mandatory UGV reviews</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-5">
+          <div class="text-2xl font-bold text-emerald-400">4 Crops</div>
+          <div class="text-xs text-slate-400 mt-1">Ragi, Paddy, Wheat, Ginger</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-5">
+          <div class="text-2xl font-bold text-emerald-400">2 Pathways</div>
+          <div class="text-xs text-slate-400 mt-1">AI/ML CV or GenAI Vision</div>
+        </div>
+        <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-5">
+          <div class="text-2xl font-bold text-emerald-400">100% Offline</div>
+          <div class="text-xs text-slate-400 mt-1">Raspberry Pi with network off</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-12 space-y-14">
+
+    <!-- Challenge & Scope -->
+    <section id="scope" class="scroll-mt-24 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Project Overview</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">The Challenge &amp; Scope</h2>
+        <p class="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed">
+          Select one crop (ragi, paddy, wheat, or ginger) and teach a computer to recognize healthy crop specimens and separate them from nearby weeds in the same live camera frame to support targeted precision agriculture.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span> In Scope (What You Will Build)
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+            <li>Collect and label bounding boxes for your chosen crop and nearby weeds in shared frames.</li>
+            <li>Prototype live detection on a smartphone or webcam showing labels and plant locations.</li>
+            <li>Optimize for local, offline inference on Raspberry Pi (healthy crop specimens only).</li>
+            <li>Document camera input and detection output for future ROS 2 integration.</li>
+          </ul>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-slate-400"></span> Out of Scope (Not Required)
+          </h3>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+            <li>Plant disease diagnosis.</li>
+            <li>Autonomous rover navigation.</li>
+            <li>Mechanical or spray actuation.</li>
+            <li>Physical weed removal.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Crop Workspace -->
+    <section id="crops" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Crop Selection &amp; Field Guide</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">Crop &amp; Weed Workspace</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Ragi is selected by default—click any crop to view complete details and track your crop checklist.
+          </p>
+        </div>
+        <div id="crop-tabs" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="crop-workspace" class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm"></div>
+    </section>
+
+    <!-- Technology Pathways -->
+    <section id="pathways" class="scroll-mt-24 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Engineering Tracks</span>
+        <h2 class="text-2xl font-bold text-slate-900 mt-1">Choose One Technology Pathway</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Pathway A</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">AI / ML &amp; Computer Vision</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Start with Python and OpenCV; train a lightweight object detector using YOLO or TensorFlow. Explore scikit-learn for simple baselines. Export a compact model with TensorFlow Lite / LiteRT or a suitable edge runtime.
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Pathway B</div>
+          <h3 class="text-lg font-bold text-slate-900 mt-1">Generative AI &amp; Vision Models</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Experiment with multimodal LLMs or zero-shot object detection. Use AI to guide coding and labelling; validate the results and adapt or switch to a compact detector for offline Raspberry Pi deployment.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">OpenCV getting started</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">YOLO on Raspberry Pi</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">LiteRT on Pi</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Zero-shot detection</span>
+          </div>
+          <p class="text-xs text-slate-600 italic">
+            "Use GenAI as a coach, not a substitute for understanding, testing and explaining your code."
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8-Week Execution Roadmap -->
+    <section id="roadmap" class="scroll-mt-24 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Execution Plan</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-1">8-Week Milestone Roadmap</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Weekly review with the MCE UGV student development team is mandatory.
+          </p>
+        </div>
+        <div id="overall-progress" class="px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          0 / 24 tasks completed
+        </div>
+      </div>
+
+      <div id="roadmap-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Starter Templates -->
+    <section id="templates" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Starter Boilerplate</span>
+          <h2 class="text-xl font-bold text-slate-900 mt-0.5">Ready-to-Use Project Templates</h2>
+        </div>
+        <div class="flex gap-2">
+          <button data-tpl="yaml" class="tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer">data.yaml</button>
+          <button data-tpl="ros2" class="tpl-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 cursor-pointer">ROS 2 I/O Spec</button>
+          <button data-tpl="review" class="tpl-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 cursor-pointer">Weekly Review</button>
+        </div>
+      </div>
+
+      <div class="relative">
+        <button id="copy-tpl-btn" class="px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-xs font-medium cursor-pointer mb-2">
+          Copy Template
+        </button>
+        <pre id="tpl-code" class="bg-slate-900 text-slate-100 text-xs p-4 rounded-xl overflow-x-auto leading-relaxed"></pre>
+      </div>
+    </section>
+
+    <!-- Hosting & Deployment -->
+    <section id="hosting" class="scroll-mt-24 bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Go Live</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-0.5">Hosting Your Website</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Make sure <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">index.html</code> is saved at the root of your project folder or repository before publishing.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-900">Option 1: GitHub Pages</div>
+          <ol class="text-xs text-slate-700 list-decimal pl-4 space-y-1 leading-relaxed">
+            <li>Create a public GitHub repository and upload <code class="bg-white px-1 rounded">index.html</code> to the root folder.</li>
+            <li>Go to <strong>Settings &gt; Pages</strong> and select <strong>Deploy from a branch</strong>.</li>
+            <li>Pick your branch (such as <code class="bg-white px-1 rounded">main</code>) and folder (<code class="bg-white px-1 rounded">/ (root)</code>), then click <strong>Save</strong>.</li>
+          </ol>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="font-bold text-slate-900">Option 2: Netlify Drop</div>
+          <ol class="text-xs text-slate-700 list-decimal pl-4 space-y-1 leading-relaxed">
+            <li>Log in to your Netlify account first so you own the site and can update it.</li>
+            <li>Open Netlify Drop and drag your folder containing <code class="bg-white px-1 rounded">index.html</code> onto the drop zone.</li>
+            <li>Copy your <code class="bg-white px-1 rounded">.netlify.app</code> link, or drop an updated folder anytime to publish changes.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deliverables & Completion Criteria -->
+    <section id="deliverables" class="scroll-mt-24 grid md:grid-cols-2 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Final Deliverables</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Labelled dataset with train/test split and class definitions.</li>
+          <li>Source code, trained model, dependencies and Pi setup guide.</li>
+          <li>Evaluation report: precision/recall, FPS or latency, test conditions and limitations.</li>
+          <li>Brief presentation and integration-ready input/output description.</li>
+        </ul>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900">Completion Criteria</h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Live, actual crop plants and weeds recognised in the same camera frame.</li>
+          <li>Standalone Raspberry Pi execution with internet disabled.</li>
+          <li>Results assessed against agreed accuracy and speed targets; honest reporting of limitations.</li>
+          <li>Reproducible handover and final live demonstration.</li>
+        </ul>
+        <p class="mt-4 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <strong>Validation:</strong> Bring potted plants to the lab if needed. Use varied live specimens, not just prerecorded videos or static images. Every completion criterion must be met.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center text-xs">
+    <p class="text-white font-semibold">Learn by Building. Validate in the Real World. Contribute to a Larger Mission.</p>
+    <p class="mt-1">IgniteAI Labs | MCE Hassan UGV Agricultural Robotics Initiative</p>
+  </footer>
+
+  <script>
+    const CROPS = {
+      Ragi: {
+        subtitle: "Finger millet (Eleusine coracana) • Healthy crop vs nearby weed detection",
+        overview: "Ragi is a resilient cereal crop grown across Karnataka and the Hassan region. In early growth stages, young ragi plants and grassy weeds share similar leaf shapes, requiring careful bounding-box training so the rover distinguishes healthy ragi from neighboring weeds in live scenes.",
+        weeds: "Crabgrass (Digitaria), barnyard grass (Echinochloa), pigweed, and nutgrass.",
+        challenge: "Look-alike grassy leaves, overlapping blades, shadows in bright sunlight, and soil color shifts between red field soil and potting mix.",
+        labeling: "Capture frames containing both healthy ragi and weeds across varied lighting and angles; reserve unseen test plants for evaluation.",
+        model: "Pathway A (OpenCV + YOLO/TensorFlow -> LiteRT/TFLite) or Pathway B (zero-shot assisted labeling -> compact offline detector).",
+        checklist: [
+          "Collected healthy ragi + weed images in bright light and shade",
+          "Labeled bounding boxes in frames with both crop and weeds",
+          "Reserved unseen ragi & weed test plants",
+          "Verified offline Raspberry Pi inference speed & memory"
+        ]
+      },
+      Paddy: {
+        subtitle: "Rice (Oryza sativa) • Crop vs competing weed recognition",
+        overview: "Focuses on identifying healthy paddy plants and separating them from surrounding weeds in live camera views for agricultural rover perception.",
+        weeds: "Echinochloa grasses, sedges, and field weeds competing alongside paddy.",
+        challenge: "Surface reflections on damp soil/water, narrow leaf geometry, and overlapping foliage.",
+        labeling: "Include varied lighting angles and bounding boxes in shared crop-and-weed frames; keep unseen test specimens separate.",
+        model: "Train a lightweight detector (YOLO/TensorFlow or validated zero-shot workflow) and export to LiteRT / TFLite for offline Pi execution.",
+        checklist: [
+          "Captured paddy + weed frames across varied lighting/soil states",
+          "Annotated clean bounding boxes and class definitions",
+          "Evaluated precision/recall on unseen test specimens",
+          "Tested standalone Raspberry Pi with network disabled"
+        ]
+      },
+      Wheat: {
+        subtitle: "Cereal crop • Live crop-versus-weed detection",
+        overview: "Teaches the perception module to detect healthy wheat plants and distinguish them from nearby weeds in live camera frames.",
+        weeds: "Wild oat, canary grass, and broadleaf weeds.",
+        challenge: "Similar grassy leaf morphology between cereal and grass weeds, plus slight motion or wind shifts.",
+        labeling: "Record images at varied camera heights and lighting conditions; hold out unseen test plants for honest testing.",
+        model: "Start with a baseline model, log precision/recall and failure cases, then optimize for offline Raspberry Pi inference.",
+        checklist: [
+          "Built train/test split with unseen test plants held out",
+          "Demonstrated live camera labels on laptop or phone",
+          "Logged FPS/latency and memory usage on Raspberry Pi",
+          "Documented ROS 2 camera input & detection output"
+        ]
+      },
+      Ginger: {
+        subtitle: "Rhizome crop • Healthy crop vs weed perception",
+        overview: "Detects healthy ginger plants alongside neighboring weeds in live frames, supporting precision agriculture perception.",
+        weeds: "Nutgrass, crabgrass, and broadleaf weeds.",
+        challenge: "Mulch, uneven soil texture, and weeds growing close to or beneath ginger foliage.",
+        labeling: "Label bounding boxes clearly where ginger and weeds appear together in varied backgrounds and light.",
+        model: "Prototype live detection early, refine on failure cases, and deploy a compact model offline on Raspberry Pi.",
+        checklist: [
+          "Gathered healthy ginger + weed samples in varied backgrounds",
+          "Verified bounding-box accuracy on shared frames",
+          "Tested offline Raspberry Pi inference with live plants",
+          "Prepared final report, setup guide & live demo"
+        ]
+      }
+    };
+
+    const ROADMAP = [
+      { wk: "WEEK 01", title: "Discover & Plan", evidence: "Choose crop, weeds and pathway; agree success metrics and Pi access.", tasks: ["Select crop (Ragi, Paddy, Wheat, or Ginger) & key weeds", "Choose Pathway A or B and agree accuracy/speed targets", "Confirm Raspberry Pi access or MCE team coordination"] },
+      { wk: "WEEK 02", title: "Build the Dataset", evidence: "Capture and annotate images in varied light and backgrounds; reserve unseen test plants.", tasks: ["Capture crop + weed images in varied lighting & backgrounds", "Annotate bounding boxes in frames containing both", "Reserve unseen test plants for train/test split"] },
+      { wk: "WEEK 03", title: "Build a Baseline", evidence: "Train a lightweight detector or test a vision model; review early results.", tasks: ["Train lightweight detector or test vision model", "Review early predictions and error cases", "Understand and explain your baseline code"] },
+      { wk: "WEEK 04", title: "Go Live", evidence: "Show crop and weed labels in the same live camera frame on a laptop or phone.", tasks: ["Run OpenCV live camera stream on laptop or phone", "Display class labels and bounding-box locations live", "Test with real crop and weed plants in frame"] },
+      { wk: "WEEK 05", title: "Test & Improve", evidence: "Measure precision, recall and failure cases on unseen images; refine data and model.", tasks: ["Measure precision and recall on unseen test set", "Inspect failure cases and tricky frames", "Refine dataset/model and re-evaluate"] },
+      { wk: "WEEK 06", title: "Move to Raspberry Pi", evidence: "Export model; run local camera inference and record speed and memory use.", tasks: ["Export model to TFLite / LiteRT or edge runtime", "Run local camera inference on Raspberry Pi", "Record FPS/latency and memory usage"] },
+      { wk: "WEEK 07", title: "Validate Offline", evidence: "Test with live plants, network disabled; fix errors and prepare repeatable setup.", tasks: ["Disable internet/network and test standalone Pi run", "Validate with varied live plants (not just recorded video)", "Fix errors and write repeatable Pi setup guide"] },
+      { wk: "WEEK 08", title: "Demonstrate & Hand Over", evidence: "Present working Pi prototype, results, source code, dataset and integration notes.", tasks: ["Finalize dataset, code, model, dependencies & report", "Document camera input & detection output for ROS 2", "Deliver final live demonstration & handover"] }
+    ];
+
+    let activeCrop = "Ragi";
+    let activeTpl = "yaml";
+    const cropChecks = {};
+    const weekChecks = new Set();
+
+    const cropTabsEl = document.getElementById("crop-tabs");
+    const cropWorkspaceEl = document.getElementById("crop-workspace");
+    const roadmapListEl = document.getElementById("roadmap-list");
+    const overallProgressEl = document.getElementById("overall-progress");
+    const tplCodeEl = document.getElementById("tpl-code");
+    const copyTplBtn = document.getElementById("copy-tpl-btn");
+
+    function renderCropWorkspace() {
+      const c = CROPS[activeCrop];
+      if (!cropChecks[activeCrop]) cropChecks[activeCrop] = new Set();
+
+      cropWorkspaceEl.innerHTML = `
+        <div class="border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-bold text-slate-900">${activeCrop}</h3>
+          <p class="text-xs text-emerald-700 font-medium mt-0.5">${c.subtitle}</p>
+        </div>
+
+        <p class="text-sm text-slate-700 mt-4 leading-relaxed">${c.overview}</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mt-5 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Associated Weeds</div>
+            <p class="text-slate-600 mt-1 text-xs leading-relaxed">${c.weeds}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Vision &amp; Field Challenges</div>
+            <p class="text-slate-600 mt-1 text-xs leading-relaxed">${c.challenge}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Dataset &amp; Labeling Strategy</div>
+            <p class="text-slate-600 mt-1 text-xs leading-relaxed">${c.labeling}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-semibold text-slate-900">Model &amp; Pi Deployment</div>
+            <p class="text-slate-600 mt-1 text-xs leading-relaxed">${c.model}</p>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">${activeCrop} Readiness Checklist</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            ${c.checklist.map((item, idx) => {
+              const checked = cropChecks[activeCrop].has(idx) ? "checked" : "";
+              return `
+                <label class="flex items-center gap-2.5 text-xs text-slate-700 p-2.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
+                  <input type="checkbox" class="crop-cb accent-emerald-600" data-idx="${idx}" ${checked} />
+                  <span>${item}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll(".crop-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const i = Number(cb.dataset.idx);
+          if (cb.checked) cropChecks[activeCrop].add(i);
+          else cropChecks[activeCrop].delete(i);
+        });
+      });
+
+      Array.from(cropTabsEl.children).forEach(btn => {
+        const isSel = btn.dataset.crop === activeCrop;
+        btn.className = isSel
+          ? "px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white cursor-pointer"
+          : "px-4 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer";
+      });
+
+      renderTemplate();
+    }
+
+    function updateOverallProgress() {
+      overallProgressEl.textContent = `${weekChecks.size} / ${ROADMAP.length * 3} tasks completed`;
+    }
+
+    function renderRoadmap() {
+      roadmapListEl.innerHTML = ROADMAP.map((item, wIdx) => `
+        <details class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden" ${wIdx === 0 ? "open" : ""}>
+          <summary class="px-5 py-4 flex flex-wrap items-center justify-between gap-2 cursor-pointer list-none hover:bg-slate-50">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">${item.wk}</span>
+              <span class="font-bold text-slate-900 text-sm">${item.title}</span>
+            </div>
+            <span class="text-xs text-slate-500">${item.evidence}</span>
+          </summary>
+          <div class="px-5 pb-4 pt-2 border-t border-slate-100 space-y-2">
+            ${item.tasks.map((t, tIdx) => {
+              const key = `${wIdx}-${tIdx}`;
+              const checked = weekChecks.has(key) ? "checked" : "";
+              return `
+                <label class="flex items-center gap-2.5 text-xs text-slate-700 py-1 cursor-pointer">
+                  <input type="checkbox" class="wk-cb accent-emerald-600" data-key="${key}" ${checked} />
+                  <span>${t}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </details>
+      `).join("");
+
+      document.querySelectorAll(".wk-cb").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) weekChecks.add(cb.dataset.key);
+          else weekChecks.delete(cb.dataset.key);
+          updateOverallProgress();
+        });
+      });
+    }
+
+    function renderTemplate() {
+      const slug = activeCrop.toLowerCase();
+      if (activeTpl === "yaml") {
+        tplCodeEl.textContent = `path: ./dataset_${slug}\ntrain: images/train\nval: images/val\ntest: images/test  # Unseen test plants\n\nnc: 2\nnames:\n  0: ${slug}\n  1: weed`;
+      } else if (activeTpl === "ros2") {
+        tplCodeEl.textContent = `{\n  "crop_selected": "${activeCrop}",\n  "camera_input": { "source": "pi_camera_or_usb", "mode": "offline_local" },\n  "detections": [\n    {\n      "label": "${slug}_or_weed",\n      "confidence": 0.85,\n      "bbox_xyxy": [x1, y1, x2, y2]\n    }\n  ]\n}`;
+      } else {
+        tplCodeEl.textContent = `Crop: ${activeCrop}\nCompleted this week:\nBlockers / Pi access notes:\nNext week's target:`;
+      }
+    }
+
+    Object.keys(CROPS).forEach(name => {
+      const btn = document.createElement("button");
+      btn.textContent = name;
+      btn.dataset.crop = name;
+      btn.addEventListener("click", () => {
+        activeCrop = name;
+        renderCropWorkspace();
+      });
+      cropTabsEl.appendChild(btn);
+    });
+
+    document.querySelectorAll(".tpl-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTpl = btn.dataset.tpl;
+        document.querySelectorAll(".tpl-btn").forEach(b => {
+          b.className = b === btn
+            ? "tpl-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white cursor-pointer"
+            : "tpl-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 cursor-pointer";
+        });
+        renderTemplate();
+      });
+    });
+
+    copyTplBtn.addEventListener("click", () => {
+      const ta = document.createElement("textarea");
+      ta.value = tplCodeEl.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      copyTplBtn.textContent = "Copied!";
+      setTimeout(() => (copyTplBtn.textContent = "Copy Template"), 1400);
+    });
+
+    renderCropWorkspace();
+    renderRoadmap();
+    updateOverallProgress();
+  </script>
+</body>
+</html>
